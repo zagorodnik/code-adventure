@@ -1,0 +1,31 @@
+{
+  "id": "6.1",
+  "grade": 6,
+  "order": 1,
+  "title": "Сходинки",
+  "concept": "Цикл з лічильником",
+  "description": "Підніміться сходинками до прапорця. Помітив, що кроки повторюються? Спробуй блок «повторити».",
+  "maps": [
+    {
+      "rows": [
+        "###F#",
+        "##..#",
+        "#..##",
+        "R.###"
+      ],
+      "dir": "E"
+    }
+  ],
+  "goal": {
+    "reach": true,
+    "crystals": "all"
+  },
+  "toolbox": [
+    "robot_move",
+    "robot_turn_left",
+    "robot_turn_right",
+    "controls_repeat_ext"
+  ],
+  "optimal": 5,
+  "tip": "Одна сходинка — це чотири команди. А сходинок три."
+}

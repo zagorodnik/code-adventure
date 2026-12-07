@@ -1,0 +1,34 @@
+{
+  "id": "11.2",
+  "grade": 11,
+  "order": 2,
+  "title": "Сходи вгору",
+  "concept": "Python: функція з параметром",
+  "description": "Напиши функцію step(h), яка піднімає робота на сходинку висотою h, і за її допомогою пройди сходи висотою 1, 2, 3 і 4.",
+  "maps": [
+    {
+      "rows": [
+        "####F",
+        "####.",
+        "####.",
+        "####.",
+        "###..",
+        "###.#",
+        "###.#",
+        "##..#",
+        "##.##",
+        "#..##",
+        "R.###"
+      ],
+      "dir": "E"
+    }
+  ],
+  "goal": {
+    "reach": true,
+    "crystals": "all"
+  },
+  "mode": "python",
+  "optimal": 8,
+  "starter": "# Команди: move(), turn_left(), turn_right()\n# def step(h):  ...\n\n",
+  "tip": "def step(h): крок, turn_left(), h кроків у циклі for, turn_right(). Потім: for h in range(1, 5): step(h)"
+}

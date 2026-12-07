@@ -1,0 +1,41 @@
+{
+  "id": "9.3",
+  "grade": 9,
+  "order": 3,
+  "title": "Сходи, що ростуть",
+  "concept": "Функція з параметром у циклі",
+  "description": "Піднімися сходами: кожна наступна сходинка на одну клітинку вища. Створи команду «сходинка(h)» і викликай її в циклі.",
+  "maps": [
+    {
+      "rows": [
+        "###F",
+        "###.",
+        "###.",
+        "##..",
+        "##.#",
+        "#..#",
+        "R.##"
+      ],
+      "dir": "E"
+    }
+  ],
+  "goal": {
+    "reach": true,
+    "crystals": "all"
+  },
+  "toolbox": [
+    "robot_move",
+    "robot_turn_left",
+    "robot_turn_right",
+    "controls_repeat_ext",
+    "controls_for",
+    "math_number",
+    "PROCEDURE"
+  ],
+  "optimal": 9,
+  "showPython": true,
+  "require": [
+    "procedure_param"
+  ],
+  "tip": "Сходинка(h): крок, поворот ліворуч, h кроків, поворот праворуч. Цикл «рахувати i від 1 до 3»."
+}

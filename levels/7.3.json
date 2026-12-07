@@ -1,0 +1,36 @@
+{
+  "id": "7.3",
+  "grade": 7,
+  "order": 3,
+  "title": "Кристали на шляху",
+  "concept": "Розгалуження в циклі",
+  "description": "Іди коридором до прапорця і збирай кристали. На двох полях кристали лежать по-різному, тож перевіряй кожну клітинку.",
+  "maps": [
+    {
+      "rows": [
+        "R.*..*.*F"
+      ],
+      "dir": "E"
+    },
+    {
+      "rows": [
+        "R*...**.F"
+      ],
+      "dir": "E"
+    }
+  ],
+  "goal": {
+    "reach": true,
+    "crystals": "all"
+  },
+  "toolbox": [
+    "robot_move",
+    "robot_turn_left",
+    "robot_turn_right",
+    "robot_collect",
+    "controls_repeat_ext",
+    "robot_if"
+  ],
+  "optimal": 4,
+  "tip": "Повтори 8 разів: крок, і якщо тут кристал — зібрати."
+}

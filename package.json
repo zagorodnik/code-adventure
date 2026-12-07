@@ -1,0 +1,13 @@
+{
+  "name": "kodopryhoda",
+  "private": true,
+  "description": "КодоПригода — гейміфікований вебзастосунок для розвитку алгоритмічного мислення учнів",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "build": "npm run install:all && npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "verify": "cd client && npx tsx ../tools/verify.ts"
+  }
+}

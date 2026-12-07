@@ -1,0 +1,39 @@
+{
+  "id": "9.2",
+  "grade": 9,
+  "order": 2,
+  "title": "Спіраль",
+  "concept": "Функція і змінна циклу",
+  "description": "Пройди спіраль: відрізки 1, 1, 2, 2, 3, 3, 4, 4. Використай свою функцію і цикл «рахувати». Подивись, як твоя програма виглядає мовою Python.",
+  "maps": [
+    {
+      "rows": [
+        "F####",
+        ".....",
+        "..R..",
+        ".....",
+        "....."
+      ],
+      "dir": "E"
+    }
+  ],
+  "goal": {
+    "reach": true,
+    "crystals": "all"
+  },
+  "toolbox": [
+    "robot_move",
+    "robot_turn_left",
+    "robot_turn_right",
+    "controls_repeat_ext",
+    "controls_for",
+    "math_number",
+    "PROCEDURE"
+  ],
+  "optimal": 11,
+  "showPython": true,
+  "require": [
+    "procedure_param"
+  ],
+  "tip": "Цикл «рахувати i від 1 до 4»: двічі пройти(i) з поворотом праворуч."
+}

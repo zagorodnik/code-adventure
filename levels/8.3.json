@@ -1,0 +1,45 @@
+{
+  "id": "8.3",
+  "grade": 8,
+  "order": 3,
+  "title": "Ферма кристалів",
+  "concept": "Процедура з умовою",
+  "description": "Обійди три ряди поля «змійкою» і збери всі кристали. Створи команду «ряд», яка проходить ряд і збирає кристали, і виклич її тричі.",
+  "maps": [
+    {
+      "rows": [
+        "R.*.*",
+        "*.*..",
+        "..**."
+      ],
+      "dir": "E"
+    },
+    {
+      "rows": [
+        "R*..*",
+        ".*.*.",
+        "....*"
+      ],
+      "dir": "E"
+    }
+  ],
+  "goal": {
+    "reach": false,
+    "crystals": "all"
+  },
+  "toolbox": [
+    "robot_move",
+    "robot_turn_left",
+    "robot_turn_right",
+    "robot_collect",
+    "controls_repeat_ext",
+    "robot_if",
+    "PROCEDURE"
+  ],
+  "optimal": 14,
+  "showPython": true,
+  "require": [
+    "procedure"
+  ],
+  "tip": "Ряд: 4 рази «крок і, якщо тут кристал, — зібрати». Між рядами — поворот, крок, поворот."
+}

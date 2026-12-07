@@ -1,0 +1,39 @@
+{
+  "id": "8.1",
+  "grade": 8,
+  "order": 1,
+  "title": "Рівно сім",
+  "concept": "Лічильник",
+  "description": "Іди вперед і збирай кристали, але зупинись, коли їх буде рівно 7. Програма має працювати на обох полях.",
+  "maps": [
+    {
+      "rows": [
+        "R.*.**.*..**.**.*"
+      ],
+      "dir": "E"
+    },
+    {
+      "rows": [
+        "R**..*.*.**..*.*.*"
+      ],
+      "dir": "E"
+    }
+  ],
+  "goal": {
+    "reach": false,
+    "crystals": 7
+  },
+  "toolbox": [
+    "robot_move",
+    "robot_turn_left",
+    "robot_turn_right",
+    "robot_collect",
+    "controls_whileUntil",
+    "logic_compare",
+    "robot_crystals",
+    "robot_if"
+  ],
+  "optimal": 6,
+  "showPython": true,
+  "tip": "Поки кристалів зібрано менше 7: крок, і якщо тут кристал — зібрати."
+}

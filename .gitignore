@@ -1,0 +1,13 @@
+# залежності та збірка
+node_modules/
+dist/
+*.tsbuildinfo
+
+# секрети — ніколи не комітити
+.env
+.env.*
+!.env.example
+
+# системне
+.DS_Store
+*.log

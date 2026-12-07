@@ -1,0 +1,36 @@
+{
+  "id": "8.2",
+  "grade": 8,
+  "order": 2,
+  "title": "Моя команда",
+  "concept": "Процедура",
+  "description": "Створи власну команду «сходинка» і використай її, щоб спуститися до прапорця.",
+  "maps": [
+    {
+      "rows": [
+        "R.##",
+        "#..#",
+        "##..",
+        "###F"
+      ],
+      "dir": "E"
+    }
+  ],
+  "goal": {
+    "reach": true,
+    "crystals": "all"
+  },
+  "toolbox": [
+    "robot_move",
+    "robot_turn_left",
+    "robot_turn_right",
+    "controls_repeat_ext",
+    "PROCEDURE"
+  ],
+  "optimal": 7,
+  "showPython": true,
+  "require": [
+    "procedure"
+  ],
+  "tip": "Відкрий розділ «Команди» і створи процедуру. Потім викличи її в циклі."
+}

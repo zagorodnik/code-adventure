@@ -1,0 +1,38 @@
+{
+  "id": "10.1",
+  "grade": 10,
+  "order": 1,
+  "title": "Коридор кристалів",
+  "concept": "Цикл з умовою, перехід до Python",
+  "description": "Іди коридором, доки не дійдеш до стіни, збираючи кристали. Програма має працювати на обох полях різної довжини. Подивись, як цикл «доки не» записується мовою Python.",
+  "maps": [
+    {
+      "rows": [
+        "R.*..**.F"
+      ],
+      "dir": "E"
+    },
+    {
+      "rows": [
+        "R*..*.*..**...*F"
+      ],
+      "dir": "E"
+    }
+  ],
+  "goal": {
+    "reach": true,
+    "crystals": "all"
+  },
+  "toolbox": [
+    "robot_move",
+    "robot_turn_left",
+    "robot_turn_right",
+    "robot_collect",
+    "controls_until",
+    "robot_if",
+    "robot_sense"
+  ],
+  "optimal": 5,
+  "showPython": true,
+  "tip": "Повторювати, доки не «стіна попереду»: крок і, якщо тут кристал, — зібрати."
+}

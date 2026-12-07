@@ -1,0 +1,37 @@
+{
+  "id": "9.1",
+  "grade": 9,
+  "order": 1,
+  "title": "Відрізки",
+  "concept": "Функція з параметром",
+  "description": "Створи команду «пройти» з параметром n, яка робить n кроків. Пройди відрізки довжиною 2, 3 і 4.",
+  "maps": [
+    {
+      "rows": [
+        "F....",
+        "####.",
+        "####.",
+        "##R.."
+      ],
+      "dir": "E"
+    }
+  ],
+  "goal": {
+    "reach": true,
+    "crystals": "all"
+  },
+  "toolbox": [
+    "robot_move",
+    "robot_turn_left",
+    "robot_turn_right",
+    "controls_repeat_ext",
+    "math_number",
+    "PROCEDURE"
+  ],
+  "optimal": 12,
+  "showPython": true,
+  "require": [
+    "procedure_param"
+  ],
+  "tip": "У налаштуваннях процедури (шестерня) додай вхід n. У циклі «повторити» використай n."
+}
