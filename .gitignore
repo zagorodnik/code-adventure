@@ -12,3 +12,11 @@ dist/
 .DS_Store
 *.log
 .neon
+
+# налаштування AI-агентів (локально)
+.agents/
+.claude/
+.codex/
+.cursor/
+.mcp.json
+skills-lock.json
