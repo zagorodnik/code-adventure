@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import './env.js';
 import { fileURLToPath } from 'node:url';
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
@@ -12,6 +12,9 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: '200kb' }));
 const SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
+if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
+  console.error('JWT_SECRET не задано: на сервері це обов’язково'); process.exit(1);
+}
 
 type Auth = { role: 'teacher' | 'student'; id: number };
 declare global { namespace Express { interface Request { auth?: Auth } } }
@@ -186,6 +189,9 @@ app.post('/api/attempts', need('student'), wrap(async (req, res) => {
   res.json({ stars, bestStars: Math.max(stars, prev.stars), gained, achievements: newAch.map(c => ({ code: c, ...ACHIEVEMENTS[c] })) });
 }));
 
+// ---------- health check (Fly.io) ----------
+app.get('/api/health', (_req, res) => res.json({ ok: true }));
+
 // ---------- static client ----------
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const clientDist = process.env.CLIENT_DIST || path.join(ROOT, 'client/dist');
@@ -195,5 +201,5 @@ if (fs.existsSync(clientDist)) {
 }
 
 const PORT = Number(process.env.PORT || 3001);
-initDb().then(() => app.listen(PORT, () => console.log(`КодоПригода API: http://localhost:${PORT}`)))
+initDb().then(() => app.listen(PORT, '0.0.0.0', () => console.log(`КодоПригода API: http://localhost:${PORT}`)))
   .catch(e => { console.error('DB init failed:', e.message); process.exit(1); });

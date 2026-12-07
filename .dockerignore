@@ -1,0 +1,17 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.DS_Store
+*.log
+tools
+.agents
+.claude
+.cursor
+.codex
+.mcp.json
+skills-lock.json
+neon.ts
+.neon

@@ -54,15 +54,16 @@ npm run verify              # перевірити, що кожен рівень
 `optimal` — кількість блоків для трьох зірок (2 зірки: до optimal+2, 1 зірка: будь-який правильний розв’язок).
 Після зміни JSON достатньо перезапустити сервер.
 
-## Розгортання в інтернеті (безкоштовно)
+## Розгортання в інтернеті (Fly.io + Neon)
 
-1. **База:** зареєструватися на [neon.tech](https://neon.tech) → створити проєкт → скопіювати connection string.
-2. **Сервер:** [render.com](https://render.com) → New → Web Service → завантажити проєкт (з GitHub або через Render CLI).
-   - Build command: `npm run build`
-   - Start command: `npm start`
-   - Environment: `DATABASE_URL` (з Neon), `DATABASE_SSL=true`, `JWT_SECRET` (довгий випадковий рядок)
-3. Безкоштовний сервіс Render «засинає» після простою — перше відкриття може тривати ~30–50 с.
-   Перед уроком варто відкрити сайт заздалегідь.
+1. **База (Neon):** `npx neon@latest login`, потім `npx neon@latest deploy` — створює базу й записує `DATABASE_URL` / `DATABASE_URL_UNPOOLED` у `.env.local`. Перевірка: `npm start`, а в іншому терміналі `node tools/smoke-db.mjs`.
+2. **Застосунок:** встановити `flyctl` (`brew install flyctl`), увійти `fly auth login`, потім у корені проєкту:
+   ```
+   fly launch --no-deploy
+   fly secrets set DATABASE_URL="<DATABASE_URL з .env.local>" DATABASE_URL_UNPOOLED="<DATABASE_URL_UNPOOLED з .env.local>" JWT_SECRET="$(openssl rand -hex 32)"
+   fly deploy
+   ```
+3. Сервер засинає без відвідувачів і прокидається на перший запит за кілька секунд.
 
 ## Структура
 

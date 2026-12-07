@@ -1,0 +1,28 @@
+# Fly.io: https://fly.io/docs/reference/configuration/
+app = "code-adventure"
+primary_region = "waw"          # Варшава — найближче до України
+
+[build]
+
+[env]
+  PORT = "3001"
+  NODE_ENV = "production"
+
+
+[http_service]
+  internal_port = 3001
+  force_https = true
+  auto_stop_machines = "stop"   # засинає без відвідувачів — економить кредит
+  auto_start_machines = true    # прокидається на перший запит (~2–3 с)
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/api/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

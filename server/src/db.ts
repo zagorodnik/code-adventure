@@ -3,10 +3,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const pool = new pg.Pool({
-  connectionString: process.env.DATABASE_URL || 'postgres://localhost:5432/kodopryhoda',
-  ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : undefined,
-});
+// Neon дає два рядки: DATABASE_URL (пулований, -pooler) — для запитів застосунку,
+// DATABASE_URL_UNPOOLED (пряме з'єднання) — для створення схеми під час старту.
+// sslmode=require у pg 8 вже означає повну перевірку сертифіката (verify-full); пишемо це явно,
+// щоб прибрати попередження і не послабити захист після оновлення до pg 9.
+const strictSsl = (url: string) => url.replace(/sslmode=require\b/, 'sslmode=verify-full');
+const DB_URL = strictSsl(process.env.DATABASE_URL || 'postgres://localhost:5432/kodopryhoda');
+const DB_URL_DIRECT = strictSsl(process.env.DATABASE_URL_UNPOOLED || DB_URL);
+// Якщо sslmode задано в самому рядку (Neon), TLS налаштовує pg; DATABASE_SSL — запасний варіант.
+const sslFor = (url: string) =>
+  url.includes('sslmode=') ? undefined
+  : process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : undefined;
+
+export const pool = new pg.Pool({ connectionString: DB_URL, ssl: sslFor(DB_URL), max: 10 });
 
 export const q = async <T = any>(text: string, params: any[] = []) => (await pool.query(text, params)).rows as T[];
 
@@ -66,14 +75,18 @@ CREATE TABLE IF NOT EXISTS student_achievements (
 export const LEVELS_DIR = process.env.LEVELS_DIR || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../levels');
 
 export async function initDb() {
-  await pool.query(SCHEMA);
+  const db = new pg.Client({ connectionString: DB_URL_DIRECT, ssl: sslFor(DB_URL_DIRECT) });
+  await db.connect();
+  try {
+  await db.query(SCHEMA);
   const files = fs.readdirSync(LEVELS_DIR).filter(f => f.endsWith('.json'));
   for (const f of files) {
     const lv = JSON.parse(fs.readFileSync(path.join(LEVELS_DIR, f), 'utf8'));
-    await pool.query(
+    await db.query(
       `INSERT INTO levels (id, grade, ord, title, optimal, data) VALUES ($1,$2,$3,$4,$5,$6)
        ON CONFLICT (id) DO UPDATE SET grade=$2, ord=$3, title=$4, optimal=$5, data=$6`,
       [lv.id, lv.grade, lv.order, lv.title, lv.optimal, lv]);
   }
   console.log(`DB ready, ${files.length} levels loaded`);
+  } finally { await db.end(); }
 }

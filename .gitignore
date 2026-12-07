@@ -11,3 +11,4 @@ dist/
 # системне
 .DS_Store
 *.log
+.neon
